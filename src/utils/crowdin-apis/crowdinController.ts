@@ -80,6 +80,14 @@ export interface FormattedGlossaryEntry {
     text: string
     status: 'obsolete' | 'not_recommended' | 'preferred' | null
   } | null
+  term_de: {
+    text: string
+    status: 'obsolete' | 'not_recommended' | 'preferred' | null
+  } | null
+  term_ro: {
+    text: string
+    status: 'obsolete' | 'not_recommended' | 'preferred' | null
+  } | null
 }
 
 const fetchAllPaginatedData = async <T>(url: string): Promise<T[]> => {
@@ -188,6 +196,8 @@ export const getCrowdinGlossaryData = async (): Promise<
     const termMapEn = new Map<number, TermData>()
     const termMapEs = new Map<number, TermData>()
     const termMapPt = new Map<number, TermData>()
+    const termMapDe = new Map<number, TermData>()
+    const termMapRo = new Map<number, TermData>()
 
     allTermsFromMainGlossary.forEach((term) => {
       if (term.languageId === 'en') {
@@ -196,6 +206,10 @@ export const getCrowdinGlossaryData = async (): Promise<
         termMapEs.set(term.conceptId, term)
       } else if (term.languageId === 'pt-BR') {
         termMapPt.set(term.conceptId, term)
+      } else if (term.languageId === 'de') {
+        termMapDe.set(term.conceptId, term)
+      } else if (term.languageId === 'ro') {
+        termMapRo.set(term.conceptId, term)
       }
     })
 
@@ -205,6 +219,8 @@ export const getCrowdinGlossaryData = async (): Promise<
       const englishTerm = termMapEn.get(concept.id)
       const spanishTerm = termMapEs.get(concept.id)
       const portugueseTerm = termMapPt.get(concept.id)
+      const germanTerm = termMapDe.get(concept.id)
+      const romanianTerm = termMapRo.get(concept.id)
 
       if (!englishTerm) {
         console.warn(
@@ -230,6 +246,18 @@ export const getCrowdinGlossaryData = async (): Promise<
           ? {
               text: portugueseTerm.text,
               status: mapCrowdinStatus(portugueseTerm.status),
+            }
+          : null,
+        term_de: germanTerm
+          ? {
+              text: germanTerm.text,
+              status: mapCrowdinStatus(germanTerm.status),
+            }
+          : null,
+        term_ro: romanianTerm
+          ? {
+              text: romanianTerm.text,
+              status: mapCrowdinStatus(romanianTerm.status),
             }
           : null,
       })

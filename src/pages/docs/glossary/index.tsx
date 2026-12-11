@@ -7,7 +7,11 @@ import { useIntl } from 'react-intl'
 import { PreviewContext } from 'utils/contexts/preview'
 import getNavigation from 'utils/getNavigation'
 import { getTranslatedSectionName } from 'utils/getSectionNames'
-import { DocumentationTitle, UpdatesTitle } from 'utils/typings/unionTypes'
+import {
+  DocumentationTitle,
+  Locale,
+  UpdatesTitle,
+} from 'utils/typings/unionTypes'
 import {
   getCrowdinGlossaryData,
   FormattedGlossaryEntry,
@@ -147,10 +151,12 @@ const GlossaryPage: NextPage<Props> = ({ branch, glossaryData }) => {
           },
         },
         columnDefs: [
-          { width: '15%', targets: 0 }, // Term_en_US
-          { width: '15%', targets: 1 }, // Term_es_MX
-          { width: '15%', targets: 2 }, // Term_pt_BR
-          { width: '55%', targets: 3, searchable: false }, // Definition - excluded from search
+          { width: '12%', targets: 0 }, // Term_en_US
+          { width: '12%', targets: 1 }, // Term_es_MX
+          { width: '12%', targets: 2 }, // Term_pt_BR
+          { width: '12%', targets: 3 }, // Term_de
+          { width: '12%', targets: 4 }, // Term_ro
+          { width: '40%', targets: 5, searchable: false }, // Definition - excluded from search
         ],
         dom: '<"top"<"top-left"f><"top-right"i><"clear">rt<"bottom"lp><"clear">',
       })
@@ -306,6 +312,16 @@ const GlossaryPage: NextPage<Props> = ({ branch, glossaryData }) => {
                     </th>
                     <th>
                       {intl.formatMessage({
+                        id: 'glossary_table_header_term_de',
+                      })}
+                    </th>
+                    <th>
+                      {intl.formatMessage({
+                        id: 'glossary_table_header_term_ro',
+                      })}
+                    </th>
+                    <th>
+                      {intl.formatMessage({
                         id: 'glossary_table_header_definition',
                       })}
                     </th>
@@ -322,6 +338,12 @@ const GlossaryPage: NextPage<Props> = ({ branch, glossaryData }) => {
                       </td>
                       <td>
                         <TermCell term={item.term_pt_BR} />
+                      </td>
+                      <td>
+                        <TermCell term={item.term_de} />
+                      </td>
+                      <td>
+                        <TermCell term={item.term_ro} />
                       </td>
                       <td>{item.definition}</td>
                     </tr>
@@ -375,7 +397,7 @@ const GlossaryPage: NextPage<Props> = ({ branch, glossaryData }) => {
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   const sidebarfallback = await getNavigation()
-  const currentLocale = (locale || 'en') as 'en' | 'pt' | 'es'
+  const currentLocale = (locale || 'en') as Locale
   const sectionSelected = getTranslatedSectionName(
     sidebarfallback,
     'Glossary',

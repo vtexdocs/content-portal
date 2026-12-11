@@ -4,6 +4,7 @@ import type {
   LocalizedText,
   LocalizedSlug,
 } from '../types/navigation'
+import type { Locale } from 'utils/typings/unionTypes'
 
 const ENUMERABLE_SECTIONS_SLUGS = ['docs/tracks']
 const ENUMERATION_TYPE = 'track'
@@ -44,17 +45,17 @@ const enumerateChildren = (
 }
 
 const enumerateName = (name: LocalizedText, id: number): LocalizedText => {
-  name.en = id + '. ' + name.en
-  name.es = id + '. ' + name.es
-  name.pt = id + '. ' + name.pt
+  for (const locale of Object.keys(name) as Locale[]) {
+    name[locale] = id + '. ' + name[locale]
+  }
 
   return name
 }
 
 const enumerateSlug = (slug: LocalizedSlug, id: number): LocalizedSlug => {
-  slug.en = id + '-' + slug.en
-  slug.es = id + '-' + slug.es
-  slug.pt = id + '-' + slug.pt
+  for (const locale of Object.keys(slug) as Locale[]) {
+    slug[locale] = id + '-' + slug[locale]
+  }
 
   return slug
 }
