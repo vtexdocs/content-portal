@@ -9,7 +9,11 @@ import styles from 'styles/documentation-landing-page'
 import { PreviewContext } from 'utils/contexts/preview'
 import getNavigation from 'utils/getNavigation'
 import { getTranslatedSectionName } from 'utils/getSectionNames'
-import { DocumentationTitle, UpdatesTitle } from 'utils/typings/unionTypes'
+import {
+  DocumentationTitle,
+  Locale,
+  UpdatesTitle,
+} from 'utils/typings/unionTypes'
 import AiImage from '../../../../public/images/cs-ai_desktop.png'
 import AiImageMobile from '../../../../public/images/cs-ai_mobile.png'
 
@@ -100,7 +104,7 @@ export const getStaticProps: GetStaticProps = async ({
   previewData,
 }) => {
   const sidebarfallback = await getNavigation()
-  const currentLocale = (locale || 'en') as 'en' | 'pt' | 'es'
+  const currentLocale = (locale || 'en') as Locale
 
   const sectionSelected = getTranslatedSectionName(
     sidebarfallback,

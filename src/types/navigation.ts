@@ -1,14 +1,10 @@
-export interface LocalizedText {
-  en: string
-  es: string
-  pt: string
-}
+import type { Locale } from 'utils/typings/unionTypes'
 
-export interface LocalizedSlug {
-  en: string
-  es: string
-  pt: string
-}
+// English is the fallback name for every item; other locales are optional
+export type LocalizedText = { en: string } & Partial<Record<Locale, string>>
+
+// An item without a slug for a locale is not available in that locale
+export type LocalizedSlug = Partial<Record<Locale, string>>
 
 export interface Document {
   slug: string | LocalizedSlug

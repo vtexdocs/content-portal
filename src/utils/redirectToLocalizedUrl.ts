@@ -2,6 +2,7 @@ import { GetStaticPropsResult } from 'next'
 import { ContributorsType } from './getFileContributors'
 import { Item } from '@vtexdocs/components'
 import { MDXRemoteSerializeResult } from 'next-mdx-remote'
+import type { Locale } from 'utils/typings/unionTypes'
 
 interface Props {
   sectionSelected: string
@@ -16,7 +17,7 @@ interface Props {
 
 export default async function redirectToLocalizedUrl(
   keyPath: string,
-  locale: 'en' | 'es' | 'pt',
+  locale: Locale,
   flattenedSidebar: Record<string, string>,
   docType:
     | 'tutorials'

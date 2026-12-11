@@ -2,6 +2,7 @@
 import { GetServerSidePropsContext } from 'next'
 import { ISitemapField, getServerSideSitemapLegacy } from 'next-sitemap'
 import getNavigation from 'utils/getNavigation'
+import type { Locale } from 'utils/typings/unionTypes'
 
 function getURLs(category: any, slugPrefix: string): ISitemapField[] {
   const DOMAIN_URL = 'https://contentguide.vtex.com'
@@ -12,24 +13,17 @@ function getURLs(category: any, slugPrefix: string): ISitemapField[] {
   const urls: ISitemapField[] = category.children.flatMap(
     (doc: {
       type: string
-      slug: { en: string; pt?: string; es?: string }
+      slug: Partial<Record<Locale, string>>
       children: any[]
     }) => {
       if (doc.type === 'markdown' && doc.slug) {
-        return [
-          {
-            loc: `${DOMAIN_URL}/en/${slugPrefix}/${doc.slug.en}`,
+        // Only list the locales the document is available in
+        return (Object.entries(doc.slug) as [Locale, string][])
+          .filter(([, slug]) => Boolean(slug))
+          .map(([locale, slug]) => ({
+            loc: `${DOMAIN_URL}/${locale}/${slugPrefix}/${slug}`,
             lastmod: new Date().toISOString(),
-          },
-          {
-            loc: `${DOMAIN_URL}/pt/${slugPrefix}/${doc.slug.pt}`,
-            lastmod: new Date().toISOString(),
-          },
-          {
-            loc: `${DOMAIN_URL}/es/${slugPrefix}/${doc.slug.es}`,
-            lastmod: new Date().toISOString(),
-          },
-        ]
+          }))
       }
       return getURLs(doc, slugPrefix)
     }

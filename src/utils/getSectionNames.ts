@@ -1,7 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { Locale } from 'utils/typings/unionTypes'
+
 export const getTranslatedSectionName = (
-  sidebarfallback: any, //eslint-disable-line
+  sidebarfallback: any,
   documentationField: string,
-  locale: 'en' | 'pt' | 'es'
+  locale: Locale
 ): string => {
   const navbarArray = Array.isArray(sidebarfallback)
     ? sidebarfallback
@@ -12,7 +15,7 @@ export const getTranslatedSectionName = (
   }
 
   const section = navbarArray.find(
-    (item: any) => item.documentation === documentationField //eslint-disable-line
+    (item: any) => item.documentation === documentationField
   )
 
   if (!section?.name) {
@@ -25,9 +28,9 @@ export const getTranslatedSectionName = (
 }
 
 export const localizeNavigationDocumentation = (
-  navigation: any, //eslint-disable-line
-  locale: 'en' | 'pt' | 'es'
-): any => { //eslint-disable-line
+  navigation: any,
+  locale: Locale
+): any => {
   const navbarArray = Array.isArray(navigation)
     ? navigation
     : navigation?.navbar
@@ -36,7 +39,7 @@ export const localizeNavigationDocumentation = (
     return navigation
   }
 
-  const localizedArray = navbarArray.map((section: any) => { //eslint-disable-line
+  const localizedArray = navbarArray.map((section: any) => {
     const translatedName =
       section.name?.[locale] || section.name?.en || section.documentation
     return {
@@ -56,17 +59,19 @@ export const localizeNavigationDocumentation = (
 }
 
 export const getDocumentationField = (
-  sidebarfallback: any, //eslint-disable-line
+  sidebarfallback: any,
   sectionName: string
 ): string => {
   if (!sidebarfallback?.navbar) return sectionName
 
   const section = sidebarfallback.navbar.find(
-    (item: any) => //eslint-disable-line
+    (item: any) =>
       item.documentation === sectionName ||
       item.name?.en === sectionName ||
       item.name?.es === sectionName ||
-      item.name?.pt === sectionName
+      item.name?.pt === sectionName ||
+      item.name?.de === sectionName ||
+      item.name?.ro === sectionName
   )
 
   return section?.documentation || sectionName

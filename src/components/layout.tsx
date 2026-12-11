@@ -10,7 +10,11 @@ import { Header, Footer } from '@vtexdocs/components'
 import LocaleSwitcher from 'components/locale-switcher'
 import ContentPortalIcon from 'components/icons/Contentportal-icon'
 
-import { DocumentationTitle, UpdatesTitle } from 'utils/typings/unionTypes'
+import {
+  DocumentationTitle,
+  Locale,
+  UpdatesTitle,
+} from 'utils/typings/unionTypes'
 import Script from 'next/script'
 import {
   CookieBar,
@@ -44,7 +48,7 @@ export default function Layout({
     if (!navigation) return null
     const localized = localizeNavigationDocumentation(
       navigation,
-      intl.locale as 'en' | 'pt' | 'es'
+      intl.locale as Locale
     )
     return localized
   }, [navigation, intl.locale])
@@ -70,7 +74,7 @@ export default function Layout({
         sectionSelected={sectionSelected ?? ''}
         fallback={localizedNavigation}
         isPreview={isPreview}
-        locale={intl.locale as 'en' | 'pt' | 'es'}
+        locale={intl.locale as Locale}
       >
         <iframe
           src="https://www.googletagmanager.com/ns.html?id=GTM-KZ58QQP5"

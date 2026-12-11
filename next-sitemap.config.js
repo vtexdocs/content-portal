@@ -18,6 +18,14 @@ module.exports = {
           href: `${siteUrl}/es/`,
           hreflang: 'es',
         },
+        {
+          href: `${siteUrl}/de/`,
+          hreflang: 'de',
+        },
+        {
+          href: `${siteUrl}/ro/`,
+          hreflang: 'ro',
+        },
       ],
     }
   },

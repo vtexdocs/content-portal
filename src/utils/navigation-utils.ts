@@ -1,3 +1,5 @@
+import type { Locale } from 'utils/typings/unionTypes'
+
 export const flattenJSON = (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   obj: any = {},
@@ -29,7 +31,7 @@ export const getKeysByValue = (
   return Object.keys(object).filter((key) => object[key] === value)
 }
 
-export type localeType = 'en' | 'pt' | 'es'
+export type localeType = Locale
 
 export const getParents = (
   path: string,

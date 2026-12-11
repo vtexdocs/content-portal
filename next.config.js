@@ -39,8 +39,7 @@ const nextConfig = {
     return config
   },
   env: {
-    navigationJsonUrl:
-      'https://contentguide.vtex.com/navigation.json',
+    navigationJsonUrl: 'https://contentguide.vtex.com/navigation.json',
     contentOrg: '',
     contentRepo: '',
     contentBranch: '',
@@ -49,7 +48,7 @@ const nextConfig = {
     return []
   },
   i18n: {
-    locales: ['en', 'pt', 'es'],
+    locales: ['en', 'pt', 'es', 'de', 'ro'],
     defaultLocale: 'en',
   },
 }

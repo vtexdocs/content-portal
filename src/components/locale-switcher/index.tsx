@@ -16,6 +16,8 @@ interface Slug {
   en?: string
   pt?: string
   es?: string
+  de?: string
+  ro?: string
   [key: string]: string | undefined
 }
 
@@ -98,6 +100,14 @@ export default function LocaleSwitcher() {
       label: 'ES',
       value: 'es',
     },
+    {
+      label: 'DE',
+      value: 'de',
+    },
+    {
+      label: 'RO',
+      value: 'ro',
+    },
   ]
 
   const handleOptionClick = async (option: string) => {
@@ -105,7 +115,7 @@ export default function LocaleSwitcher() {
     const currentPath = window.location.pathname
     const pathParts = currentPath.split('/')
 
-    const allowedLocales = ['en', 'es', 'pt']
+    const allowedLocales = ['en', 'es', 'pt', 'de', 'ro']
     const currentLocale = allowedLocales.includes(pathParts[1])
       ? pathParts[1]
       : 'en'
